@@ -1,0 +1,20 @@
+# Fit Herdr’s full AGENTS.md in the project instruction budget.
+project_doc_max_bytes = 131072
+file_opener = "vscode"
+
+[tui]
+# Keep the conversation in Herdr’s native terminal scrollback.
+alternate_screen = "never"
+
+[[hooks.SessionStart]]
+matcher = "^(startup|resume)$"
+
+[[hooks.SessionStart.hooks]]
+type = "command"
+command = 'if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then git --no-optional-locks status --short --branch --untracked-files=no | head -n 20; fi'
+timeout = 5
+statusMessage = "Reading worktree status"
+
+[tui.presets.1]
+label = "Verify changes"
+input = "Review the current diff for regressions. Run the smallest relevant checks, report what passed, and call out anything that still needs live verification. Make no edits."

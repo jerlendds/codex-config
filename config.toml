@@ -1,0 +1,57 @@
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+daybreak = false
+approval_policy = "on-request"
+analytics.enabled = false
+approvals_reviewer = "user"
+personality = "none"
+project_doc_max_bytes = 131072
+web_search = "live"
+file_opener = "vscode"
+
+[features]
+memories = true
+
+[shell_environment_policy]
+ignore_default_excludes = false 
+
+[tui]
+alternate_screen = "never"
+notification_condition = "always"
+notification_method = "bel"
+show_tooltips = false
+status_line = ["model-with-reasoning", "current-dir", "context-usage", "used-tokens", "five-hour-limit", "weekly-limit"]
+terminal_title = ["project", "git-branch", "status", "thread", "task-progress"]
+screen_reader_detection_done = true
+
+[agents]
+enabled = true
+
+[[hooks.Stop]]
+[[hooks.Stop.hooks]]
+type = "command"
+command = "codex-wakatime --hook"
+timeout = 60
+
+[[hooks.PostToolUse]]
+matcher = "apply_patch"
+
+  [[hooks.PostToolUse.hooks]]
+  type = "command"
+  command = "codex-wakatime --hook"
+  timeout = 60
+
+[notice]
+hide_rate_limit_model_nudge = true
+
+[desktop]
+followUpQueueMode = "steer"
+external-agent-import-sync-item-types = "all"
+external-agent-import-sync-enabled = true
+conversationDetailMode = "STEPS_COMMANDS"
+ambient-suggestions-enabled = false
+appearanceTheme = "dark"
+
+[tui.model_availability_nux]
+gpt-6-astra = 4
+"gpt-6.1-sol" = 4
